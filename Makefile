@@ -6,7 +6,7 @@
 #    By: anruiz-d <anruiz-d@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/21 17:09:47 by anruiz-d          #+#    #+#              #
-#    Updated: 2026/11/21 17:35:14 by anruiz-d         ###   ########.fr        #
+#    Updated: 2026/12/11 10:24:43 by anruiz-d         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,10 @@ COMPOSE-FRONT = docker compose -f docker-compose.yaml
 front-up:
 	$(COMPOSE-FRONT) up -d --build --no-deps frontend
 
-front-down:
+front-start:
+	$(COMPOSE-FRONT) start frontend
+
+front-stop:
 	$(COMPOSE-FRONT) stop frontend
 
 front-build:
@@ -49,7 +52,8 @@ RESET  = \033[0m
 help-front:
 	@printf "$(CYAN)\n=================== HELP FRONTEND ======================$(RESET)\n"
 	@printf "  $(GREEN)%-18s$(RESET) %s\n" "make front-up" "Start the frontend container"
-	@printf "  $(GREEN)%-18s$(RESET) %s\n" "make front-down" "Stop the frontend container"
+	@printf "  $(GREEN)%-18s$(RESET) %s\n" "make front-start" "Start the frontend container"
+	@printf "  $(GREEN)%-18s$(RESET) %s\n" "make front-stop" "Stop the frontend container"
 	@printf "  $(GREEN)%-18s$(RESET) %s\n" "make front-build" "Build the frontend image"
 	@printf "  $(GREEN)%-18s$(RESET) %s\n" "make front-logs" "Show frontend container logs"
 	@printf "  $(YELLOW)%-18s$(RESET) %s\n" "make front-clean" "Remove the frontend container"
@@ -58,7 +62,7 @@ help-front:
 	@printf "  $(GREEN)%-18s$(RESET) %s\n" "make help-front" "Display this help message"
 	@printf "$(CYAN)========================================================$(RESET)\n\n"
 
-.PHONY: front-up front-down front-build front-logs front-clean front-fclean front-re help-front
+.PHONY: front-up front-start front-stop front-build front-logs front-clean front-fclean front-re help-front 
 
 
 

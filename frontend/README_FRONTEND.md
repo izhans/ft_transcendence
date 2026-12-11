@@ -54,7 +54,8 @@ The backend must be running for the request to succeed. If it is unavailable, th
 | Command | Description |
 |---|---|
 | `make front-up` | Build and start the frontend |
-| `make front-down` | Stop the frontend without removing its container |
+| `make front-start` | Start the frontend container |
+| `make front-stop` | Stop the frontend without removing its container |
 | `make front-build` | Build the frontend Docker image |
 | `make front-logs` | Display frontend logs |
 | `make front-clean` | Stop and remove the frontend container |
